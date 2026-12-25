@@ -420,6 +420,20 @@ def 등록하면_DB_열람에_바로_나온다(b):
 
 
 @test
+def DB_열람이_태블릿과_좁은_창에서_옆으로_넘치지_않는다(b):
+    # 1000px 이하는 유물별 줄, 1001px부터는 표다. 표를 싼 상자는 넘치면 옆으로 밀리므로 화면과 상자를 따로 잰다
+    with app(b) as a:
+        for w, row in ((768, 'flex'), (900, 'flex'), (1001, 'table-row')):
+            a.pg.set_viewport_size({'width': w, 'height': 900})
+            a.tab('browse')
+            a.pg.wait_for_function("document.querySelectorAll('#btab tr:not(.bhead)').length>0")
+            m = a.js("""()=>{const t=document.getElementById('btab'),x=t.parentElement,d=document.documentElement;
+                return {row:getComputedStyle(t.querySelector('tr:not(.bhead)')).display,shown:x.clientWidth>0,
+                        page:Math.max(0,d.scrollWidth-d.clientWidth),box:Math.max(0,x.scrollWidth-x.clientWidth)};}""")
+            eq(m, {'row': row, 'shown': True, 'page': 0, 'box': 0}, '%dpx' % w)
+
+
+@test
 def 통제_시험은_회수_처리에_흔들리지_않는다(b):
     with app(b, init="localStorage.setItem('screener_updates',JSON.stringify({'비지-338':{rem:0,memo:'',date:'2026-12-22'}}))") as a:
         eq(a.js("document.getElementById('enginebadge').textContent"), '엔진 검증 통과')

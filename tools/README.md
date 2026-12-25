@@ -9,6 +9,7 @@
 
 실제 크롬에서 검색기를 열어 목록 읽기, 대조, 등록·회수·발행, 사진 대조, PDF 변환을 눌러 봅니다. 화면이나 기능을 고쳤으면 올리기 전에 돌립니다.
 playwright, openpyxl, reportlab, pillow가 필요합니다. 시험 물품은 모두 지어낸 것입니다.
+풀 리퀘스트를 열거나 main에 올리면 GitHub Actions(`.github/workflows/test.yml`)가 이 시험을 자동으로 돌립니다. 손으로 돌릴 때는 Noto Sans CJK KR 글꼴이 깔려 있어야 PDF 변환 시험이 통과합니다.
 
 ```
 python tools/test_screener.py                 # 전부
