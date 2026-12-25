@@ -1,0 +1,31 @@
+name: 검색기 동작 시험
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04      # 구글 크롬이 이미 깔려 있다
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - name: 시험에 필요한 꾸러미
+        run: pip install playwright==1.66.1 openpyxl==3.1.5 reportlab==5.2.0 pillow==13.0.0
+      - name: 한글 글꼴 (PDF 변환 시험이 Noto Sans CJK KR 자폭을 기준으로 한다)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+      - name: 동작 시험
+        run: python -u tools/test_screener.py
